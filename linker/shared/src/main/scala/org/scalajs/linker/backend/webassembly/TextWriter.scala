@@ -209,8 +209,8 @@ private class TextWriter(module: Module) {
     val Import(module, name, desc) = i
 
     b.newLineList("import") {
-      b.appendStringElement(module)
-      b.appendStringElement(name)
+      b.appendStringElement(module.toString())
+      b.appendStringElement(name.toString())
 
       desc match {
         case ImportDesc.Func(id, _, typeID) =>
@@ -303,7 +303,7 @@ private class TextWriter(module: Module) {
     val Export(name, desc) = e
 
     b.newLineList("export") {
-      b.appendStringElement(name)
+      b.appendStringElement(name.toString())
       desc match {
         case ExportDesc.Func(id) =>
           b.sameLineList("func") {

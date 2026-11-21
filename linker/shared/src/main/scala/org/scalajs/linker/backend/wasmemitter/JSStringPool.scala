@@ -15,6 +15,7 @@ package org.scalajs.linker.backend.wasmemitter
 import scala.collection.mutable
 
 import org.scalajs.ir.OriginalName
+import org.scalajs.ir.UTF8String
 
 import org.scalajs.linker.backend.webassembly.Identitities._
 import org.scalajs.linker.backend.webassembly.Instructions._
@@ -59,12 +60,13 @@ private[wasmemitter] final class JSStringPool extends StringPool {
     for (str <- registeredStrings.toSeq.sorted) {
       if (isValidUTF16String(str)) {
         // Builtin import from the JS string builtins proposal
+        val utf8 = UTF8String(str)
         ctx.moduleBuilder.addImport(
           Import(
             UTF8StringConstantsModule,
-            str, // by definition, the imported member name is the string itself
+            utf8, // by definition, the imported member name is the string itself
             ImportDesc.Global(StringLiteralID(str),
-                OriginalName("'" + str), isMutable = false, RefType.extern)
+                OriginalName("'" + utf8), isMutable = false, RefType.extern)
           )
         )
       } else {
@@ -74,7 +76,7 @@ private[wasmemitter] final class JSStringPool extends StringPool {
         ctx.moduleBuilder.addImport(
           Import(
             WTF16StringConstantsModule,
-            indexStr,
+            UTF8String(indexStr),
             ImportDesc.Global(StringLiteralID(str),
                 OriginalName("wtf16." + indexStr), isMutable = false, RefType.extern)
           )

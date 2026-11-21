@@ -23,6 +23,7 @@ import org.scalajs.ir.OriginalName
 import org.scalajs.ir.OriginalName.NoOriginalName
 import org.scalajs.ir.Trees.{FieldDef, ParamDef, JSNativeLoadSpec, WasmImportedMethodDef}
 import org.scalajs.ir.Types._
+import org.scalajs.ir.UTF8String
 import org.scalajs.ir.WellKnownNames._
 
 import org.scalajs.linker.interface.{ModuleInitializer, ModuleKind}
@@ -167,7 +168,7 @@ final class WasmContext(
     moduleBuilder.addImport(
       wamod.Import(
         CustomHelpersModule,
-        id.importName,
+        UTF8String(id.importName),
         wamod.ImportDesc.Func(
           id,
           OriginalName(id.toString()),

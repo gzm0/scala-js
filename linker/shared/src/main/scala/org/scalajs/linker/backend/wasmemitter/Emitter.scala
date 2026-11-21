@@ -393,11 +393,12 @@ final class Emitter(config: Emitter.Config) {
       if !flags.namespace.isStatic
     } yield {
       val varName = ctx.privateJSFields(fieldName)
+      val utf8VarName = UTF8String(varName)
 
       val origName1 = origName.orElse(fieldName)
       ctx.moduleBuilder.addImport(wamod.Import(
         PrivateJSFieldGetters,
-        varName,
+        utf8VarName,
         wamod.ImportDesc.Func(
           genFunctionID.forPrivateJSFieldGetter(fieldName),
           origName1,
@@ -406,7 +407,7 @@ final class Emitter(config: Emitter.Config) {
       ))
       ctx.moduleBuilder.addImport(wamod.Import(
         PrivateJSFieldSetters,
-        varName,
+        utf8VarName,
         wamod.ImportDesc.Func(
           genFunctionID.forPrivateJSFieldSetter(fieldName),
           OriginalName(origName1.get ++ setSuffix),

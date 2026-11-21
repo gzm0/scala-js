@@ -184,7 +184,7 @@ class ClassEmitter(coreSpec: CoreSpec) {
     ctx.moduleBuilder.addImport(
       wamod.Import(
         JSPrototypeFactoryModule,
-        className.nameString, // TODO Minify this
+        className.encoded, // TODO Minify this
         wamod.ImportDesc.Global(
           genGlobalID.forJSPrototype(className),
           makeDebugName(ns.JSPrototype, className),
@@ -1656,7 +1656,7 @@ class ClassEmitter(coreSpec: CoreSpec) {
     ctx.moduleBuilder.addImport(
       wamod.Import(
         ExportSettersModule,
-        exportedName,
+        UTF8String(exportedName),
         wamod.ImportDesc.Func(
           functionID,
           makeDebugName(ns.TopLevelExportSetter, exportedName),
@@ -1849,8 +1849,8 @@ class ClassEmitter(coreSpec: CoreSpec) {
 
     ctx.moduleBuilder.addImport(
       wamod.Import(
-        member.moduleName,
-        member.functionName,
+        UTF8String(member.moduleName),
+        UTF8String(member.functionName),
         wamod.ImportDesc.Func(
           functionID,
           makeDebugName(ns.WasmImport, s"${member.moduleName}.${member.functionName}"),
@@ -1886,7 +1886,8 @@ class ClassEmitter(coreSpec: CoreSpec) {
     WasmInteropGen.genScalaToWasm(fb, resultType)
     fb.buildAndAddToModule()
 
-    ctx.moduleBuilder.addExport(wamod.Export(exportDef.exportName, wamod.ExportDesc.Func(functionID)))
+    ctx.moduleBuilder.addExport(
+        wamod.Export(UTF8String(exportDef.exportName), wamod.ExportDesc.Func(functionID)))
   }
 
   private def makeDebugName(namespace: UTF8String, exportedName: String): OriginalName =

@@ -12,6 +12,7 @@
 
 package org.scalajs.linker.backend.webassembly
 
+import org.scalajs.ir.UTF8String
 import org.scalajs.ir.{OriginalName, Position}
 
 import Instructions._
@@ -30,7 +31,7 @@ import Types._
 object Modules {
 
   /** A WebAssembly `import`. */
-  final case class Import(module: String, name: String, desc: ImportDesc)
+  final case class Import(module: UTF8String, name: UTF8String, desc: ImportDesc)
 
   /** A WebAssembly `importdesc`. */
   sealed abstract class ImportDesc
@@ -86,7 +87,7 @@ object Modules {
    *    future (notably for module splitting). Therefore, we keep them in the
    *    codebase not to lose the work done in implementing them.
    */
-  final case class Export(name: String, desc: ExportDesc)
+  final case class Export(name: UTF8String, desc: ExportDesc)
 
   /** A WebAssembly `exportdesc`. */
   sealed abstract class ExportDesc

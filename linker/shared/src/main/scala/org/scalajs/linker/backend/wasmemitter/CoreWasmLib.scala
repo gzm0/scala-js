@@ -14,6 +14,7 @@ package org.scalajs.linker.backend.wasmemitter
 
 import org.scalajs.ir.Names._
 import org.scalajs.ir.OriginalName.NoOriginalName
+import org.scalajs.ir.UTF8String
 import org.scalajs.ir.Trees.{JSUnaryOp, JSBinaryOp, MemberNamespace}
 import org.scalajs.ir.Types.{Type => _, ArrayType => _, _}
 import org.scalajs.ir.{OriginalName, Position, Types => irtpe}
@@ -281,7 +282,7 @@ final class CoreWasmLib(coreSpec: CoreSpec, globalInfo: LinkedGlobalInfo) {
     ctx.moduleBuilder.addImport(
       Import(
         CoreHelpersModule,
-        "JSTag",
+        UTF8String("JSTag"),
         ImportDesc.Tag(
           genTagID.exception,
           OriginalName(genTagID.exception.toString()),
@@ -296,7 +297,7 @@ final class CoreWasmLib(coreSpec: CoreSpec, globalInfo: LinkedGlobalInfo) {
       ctx.moduleBuilder.addImport(
         Import(
           CoreHelpersModule,
-          id.toString(), // import name, guaranteed by JSHelperGlobalID
+          UTF8String(id.toString()), // import name, guaranteed by JSHelperGlobalID
           ImportDesc.Global(id, OriginalName(id.toString()), isMutable = false, tpe)
         )
       )
@@ -318,7 +319,7 @@ final class CoreWasmLib(coreSpec: CoreSpec, globalInfo: LinkedGlobalInfo) {
       ctx.moduleBuilder.addImport(
         Import(
           JSStringBuiltinsModule,
-          id.toString(), // import name, guaranteed by JSHelperFunctionID
+          UTF8String(id.toString()), // import name, guaranteed by JSHelperFunctionID
           ImportDesc.Func(id, OriginalName(id.toString()), typeID)
         )
       )
@@ -344,7 +345,7 @@ final class CoreWasmLib(coreSpec: CoreSpec, globalInfo: LinkedGlobalInfo) {
       ctx.moduleBuilder.addImport(
         Import(
           CoreHelpersModule,
-          id.toString(), // import name, guaranteed by JSHelperFunctionID
+          UTF8String(id.toString()), // import name, guaranteed by JSHelperFunctionID
           ImportDesc.Func(id, OriginalName(id.toString()), typeID)
         )
       )
